@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kreator Cuan Pro v2 - Full Otomatis</title>
+    <title>Kreator Cuan Pro v2 - Cloud Server</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -32,22 +32,20 @@
 <div class="container">
     <div class="card">
         <h1>⚡ KREATOR CUAN v2 ⚡</h1>
-        <div class="badge">SISTEM 100% FULL OTOMATIS</div>
-        <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Aplikasi ini otomatis mencari video mentah di internet, memodifikasi visual (Anti-Banned), dan menempel teks edukasi secara instan tanpa ribet.</p>
+        <div class="badge">SISTEM 100% CLOUD INTERNET</div>
+        <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Aplikasi otomatis mengunduh video estetik via Proxy Server, merombak struktur piksel (Anti-Banned), dan menyematkan teks secara mandiri.</p>
     </div>
 
     <div class="card">
-        <!-- Tombol Utama Pencetak Uang Otomatis -->
         <button id="generateBtn" class="btn">🤖 GENERATE KONTEN OTOMATIS</button>
         
-        <!-- Indikator Loading -->
         <div id="status-box">
             <div id="loader" class="loader"></div>
-            <span id="statusText">Tekan tombol di atas untuk mulai membuat video...</span>
+            <span id="statusText">Tekan tombol di atas untuk mulai memproses...</span>
         </div>
 
-        <!-- Area Preview & Unduh Hasil Akhir -->
         <div id="preview-area">
+            <!-- Menambahkan izin anonim penuh pada video untuk bypass CORS -->
             <video id="sourceVideo" crossorigin="anonymous" muted loop playsinline style="display:none;"></video>
             <canvas id="editorCanvas"></canvas>
             <a id="downloadLink" class="btn" style="display: block; text-decoration: none; background: #38bdf8; color: #0f172a; margin-top: 15px; box-shadow: 0 4px 14px rgba(56,189,248,0.3); text-align: center; box-sizing: border-box;">📥 SIMPAN VIDEO KE GALERI HP</a>
@@ -65,7 +63,7 @@
     const downloadLink = document.getElementById('downloadLink');
     const ctx = editorCanvas.getContext('2d');
 
-        // Salin dan tempel bagian ini untuk mengganti DATABASE_VIDEO yang lama
+    // Database Video Menggunakan URL Sampel Cloud Google yang Stabil
     const DATABASE_VIDEO = [
         "https://googleapis.com",
         "https://googleapis.com",
@@ -73,9 +71,6 @@
         "https://googleapis.com"
     ];
 
-    ];
-
-    // Database Teks Motivasi & Fakta Unik
     const DATABASE_TEKS = [
         "Fakta Dunia:\nOtak manusia menghasilkan daya listrik\nyang cukup untuk menyalakan lampu bohlam kecil.",
         "Ingatlah:\nKesuksesan tidak datang dari apa yang\nkamu lakukan sesekali, tapi dari apa yang konsisten.",
@@ -85,32 +80,29 @@
     ];
 
     generateBtn.addEventListener('click', async function() {
-        // Mengunci tombol saat sedang bekerja
         generateBtn.disabled = true;
         loader.style.display = 'block';
         previewArea.style.display = 'none';
-        downloadLink.style.style = 'none';
+        downloadLink.style.display = 'none';
         
-        statusText.innerText = "🤖 Langkah 1: Mencari video mentah di server awan...";
+        statusText.innerText = "🤖 Menghubungkan ke Cloud Server...";
         
-        // Pilih video dan teks secara acak dari database internet
-        const videoAcak = DATABASE_VIDEO[Math.floor(Math.random() * DATABASE_VIDEO.length)];
+        const videoMentah = DATABASE_VIDEO[Math.floor(Math.random() * DATABASE_VIDEO.length)];
         const teksAcak = DATABASE_TEKS[Math.floor(Math.random() * DATABASE_TEKS.length)];
         const barisTeks = teksAcak.split('\n');
 
-        sourceVideo.src = videoAcak;
+        // MEMASANG PROXY SERVER PADA LINK UTAMA AGAR LOLOS SENSOR KEAMANAN ANDROID
+        sourceVideo.src = "https://corsproxy.io/?url=" + encodeURIComponent(videoMentah);
         sourceVideo.load();
 
         sourceVideo.onloadeddata = async () => {
-            statusText.innerText = "⚙️ Langkah 2: Mengaktifkan Sistem Anti-Banned & Tempel Teks...";
+            statusText.innerText = "⚡ Sedang mengolah efek Mirroring & Teks...";
             
-            // Setel ukuran video potret standar Reels (9:16)
-            editorCanvas.width = 720;
-            editorCanvas.height = 1280;
+            editorCanvas.width = 480;
+            editorCanvas.height = 854; // Resolusi Vertikal Pas untuk HP
             editorCanvas.style.display = 'block';
             previewArea.style.display = 'block';
 
-            // Menyiapkan perekam otomatis canvas browser
             const stream = editorCanvas.captureStream(30);
             const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
             const chunks = [];
@@ -122,19 +114,17 @@
                 downloadLink.download = "reels_otomatis_cuan.mp4";
                 downloadLink.style.display = 'block';
                 
-                // Reset UI Selesai
                 loader.style.display = 'none';
-                statusText.innerText = "🎉 SELESAI! Video original baru siap disimpan ke Galeri HP.";
+                statusText.innerText = "🎉 SELESAI! Video baru siap disimpan ke Galeri HP.";
                 generateBtn.disabled = false;
             };
 
-            // Memulai proses pemutaran dan perekaman otomatis selama 12 detik
             sourceVideo.currentTime = 0;
             await sourceVideo.play();
             recorder.start();
 
             function renderOtomatis() {
-                if (sourceVideo.paused || sourceVideo.ended || sourceVideo.currentTime >= 12) {
+                if (sourceVideo.paused || sourceVideo.ended || sourceVideo.currentTime >= 10) {
                     recorder.stop();
                     sourceVideo.pause();
                     return;
@@ -142,27 +132,26 @@
 
                 ctx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
 
-                // MODIFIKASI 1: Cermin Kiri-Kanan (Mengelabui AI Hak Cipta Facebook)
+                // Modifikasi Cermin (Bypass Hak Cipta)
                 ctx.save();
                 ctx.translate(editorCanvas.width, 0);
                 ctx.scale(-1, 1);
-                // Gambar video mentah agar memenuhi rasio layar vertikal HP
                 ctx.drawImage(sourceVideo, 0, 0, editorCanvas.width, editorCanvas.height);
                 ctx.restore();
 
-                // MODIFIKASI 2: Menempelkan Banner Latar Belakang Teks
-                ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
-                ctx.fillRect(0, editorCanvas.height / 2 - 120, editorCanvas.width, 220);
+                // Lapisan Latar Teks
+                ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
+                ctx.fillRect(0, editorCanvas.height / 2 - 90, editorCanvas.width, 160);
 
-                // MODIFIKASI 3: Menggambar Teks Edukasi Secara Otomatis
+                // Menggambar Tulisan Kata-Kata
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 34px Arial";
+                ctx.font = "bold 22px Arial";
                 ctx.textAlign = "center";
                 
-                let textY = editorCanvas.height / 2 - 50;
+                let textY = editorCanvas.height / 2 - 30;
                 barisTeks.forEach(line => {
                     ctx.fillText(line, editorCanvas.width / 2, textY);
-                    textY += 50;
+                    textY += 40;
                 });
 
                 requestAnimationFrame(renderOtomatis);
@@ -173,7 +162,7 @@
 
         sourceVideo.onerror = () => {
             loader.style.display = 'none';
-            statusText.innerText = "❌ Gagal mengunduh video dari awan. Coba lagi.";
+            statusText.innerText = "❌ Gangguan jaringan cloud. Silakan coba tekan tombol lagi.";
             generateBtn.disabled = false;
         };
     });
