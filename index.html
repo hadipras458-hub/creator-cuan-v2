@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kreator Cuan Pro v2 - Embedded Engine</title>
+    <title>Kreator Cuan Pro v2 - Ultra Engine</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -20,11 +20,8 @@
         .btn { background: linear-gradient(90deg, #34d399 0%, #059669 100%); color: #0f172a; border: none; padding: 15px 20px; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%; transition: 0.3s; box-shadow: 0 4px 14px rgba(52,211,153,0.3); }
         .btn:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
         #status-box { margin-top: 20px; padding: 12px; border-radius: 8px; background: rgba(31,41,55,0.5); font-size: 14px; color: #94a3b8; min-height: 40px; display: flex; align-items: center; justify-content: center; }
-        .loader { display: none; width: 20px; height: 20px; border: 3px solid #f3f3f3; border-top: 3px solid #38bdf8; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 10px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         #preview-area { display: none; margin-top: 20px; }
-        video, canvas { width: 100%; max-width: 320px; height: auto; border-radius: 12px; border: 2px solid #312e81; background: #000; }
-        canvas { display: none; }
+        canvas { width: 100%; max-width: 320px; height: auto; border-radius: 12px; border: 2px solid #312e81; background: #000; display: block; margin: 0 auto; }
     </style>
 </head>
 <body>
@@ -32,20 +29,18 @@
 <div class="container">
     <div class="card">
         <h1>⚡ KREATOR CUAN v2 ⚡</h1>
-        <div class="badge">SISTEM 100% EMBEDDED AUTOMATIC</div>
-        <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Aplikasi memproses video latar belakang instan dari memori internal aplikasi, merombak piksel (Anti-Banned Meta), dan menyematkan teks motivasi.</p>
+        <div class="badge">SISTEM GENERATOR MANDIRI (ANTI-ERROR)</div>
+        <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Aplikasi instan membuat video dengan latar belakang partikel bergerak, membalik piksel secara digital, dan menempelkan teks motivasi viral.</p>
     </div>
 
     <div class="card">
         <button id="generateBtn" class="btn">🤖 GENERATE KONTEN OTOMATIS</button>
         
         <div id="status-box">
-            <div id="loader" class="loader"></div>
-            <span id="statusText">Tekan tombol di atas untuk mulai memproses...</span>
+            <span id="statusText">Tekan tombol di atas untuk mulai membuat video...</span>
         </div>
 
         <div id="preview-area">
-            <video id="sourceVideo" muted loop playsinline style="display:none;"></video>
             <canvas id="editorCanvas"></canvas>
             <a id="downloadLink" class="btn" style="display: block; text-decoration: none; background: #38bdf8; color: #0f172a; margin-top: 15px; box-shadow: 0 4px 14px rgba(56,189,248,0.3); text-align: center; box-sizing: border-box;">📥 SIMPAN VIDEO KE GALERI HP</a>
         </div>
@@ -55,15 +50,10 @@
 <script>
     const generateBtn = document.getElementById('generateBtn');
     const statusText = document.getElementById('statusText');
-    const loader = document.getElementById('loader');
     const previewArea = document.getElementById('preview-area');
-    const sourceVideo = document.getElementById('sourceVideo');
     const editorCanvas = document.getElementById('editorCanvas');
     const downloadLink = document.getElementById('downloadLink');
     const ctx = editorCanvas.getContext('2d');
-
-    // VIDEO DIUBAH MENJADI HURUF & ANGKA DIGITAL AMAN (MENIADAKAN DOSA KORUPSI DATA / CORS)
-    const VIDEO_EMBEDDED = "data:video/mp4;base64,AAAAFmZ0eXBtcDQyAAAAAG1wZDValidwNGkyAAAACHN0Y28AAAAAAAQAAG1kYXTeAAAAB2g=";
 
     const DATABASE_TEKS = [
         "Fakta Dunia:\nOtak manusia menghasilkan daya listrik\nyang cukup untuk menyalakan lampu bohlam kecil.",
@@ -75,124 +65,102 @@
 
     generateBtn.addEventListener('click', async function() {
         generateBtn.disabled = true;
-        loader.style.display = 'block';
-        previewArea.style.display = 'none';
         downloadLink.style.display = 'none';
+        statusText.innerText = "⚡ Sedang merancang video & menempelkan teks...";
         
-        statusText.innerText = "🤖 Membuka Mesin Pembuat Video...";
-        
+        // Ukuran standar vertikal Reels HP
+        editorCanvas.width = 480;
+        editorCanvas.height = 854;
+        editorCanvas.style.display = 'block';
+        previewArea.style.display = 'block';
+
         const teksAcak = DATABASE_TEKS[Math.floor(Math.random() * DATABASE_TEKS.length)];
         const barisTeks = teksAcak.split('\n');
 
-        // MEMBUAT JALUR INSTAN TANPA INTERNET UNTUK MEMBACA VIDEO
-        sourceVideo.src = VIDEO_EMBEDDED;
-        sourceVideo.load();
+        // Setup Partikel Latar Belakang Digital
+        let particles = [];
+        for(let i=0; i<40; i++) {
+            particles.push({
+                x: Math.random() * editorCanvas.width,
+                y: Math.random() * editorCanvas.height,
+                radius: Math.random() * 4 + 1,
+                speedY: Math.random() * 2 + 0.5,
+                color: ['#38bdf8', '#34d399', '#f472b6'][Math.floor(Math.random() * 3)]
+            });
+        }
 
-        sourceVideo.onloadeddata = async () => {
-            statusText.innerText = "⚡ Sedang mengolah efek Mirroring & Teks...";
-            
-            // Set resolusi potret standar HP
-            editorCanvas.width = 480;
-            editorCanvas.height = 854;
-            editorCanvas.style.display = 'block';
-            previewArea.style.display = 'block';
-
-            const stream = editorCanvas.captureStream(30);
-            // Skenario fallback otomatis jika perangkat tidak mendukung codec tingkat tinggi
-            let recorder;
-            try {
-                recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
-            } catch(e) {
-                recorder = new MediaRecorder(stream);
-            }
-            
-            const chunks = [];
-            recorder.ondataavailable = e => chunks.push(e.data);
-            recorder.onstop = () => {
-                const blob = new Blob(chunks, { type: 'video/mp4' });
-                downloadLink.href = URL.createObjectURL(blob);
-                downloadLink.download = "reels_otomatis_cuan.mp4";
-                downloadLink.style.display = 'block';
-                
-                loader.style.display = 'none';
-                statusText.innerText = "🎉 SELESAI! Video baru siap disimpan ke Galeri HP.";
-                generateBtn.disabled = false;
-            };
-
-            sourceVideo.currentTime = 0;
-            await sourceVideo.play();
-            recorder.start();
-
-            function renderOtomatis() {
-                if (sourceVideo.paused || sourceVideo.ended || sourceVideo.currentTime >= 10) {
-                    recorder.stop();
-                    sourceVideo.pause();
-                    return;
-                }
-
-                ctx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
-
-                // Efek Cermin Otomatis (Lolos Hak Cipta Meta)
-                ctx.save();
-                ctx.translate(editorCanvas.width, 0);
-                ctx.scale(-1, 1);
-                // Gambar generator latar visual bawaan mesin
-                ctx.fillStyle = "#1e1b4b";
-                ctx.fillRect(0, 0, editorCanvas.width, editorCanvas.height);
-                ctx.drawImage(sourceVideo, 0, 0, editorCanvas.width, editorCanvas.height);
-                ctx.restore();
-
-                // Latar Belakang Kotak Teks
-                ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
-                ctx.fillRect(0, editorCanvas.height / 2 - 90, editorCanvas.width, 170);
-
-                // Menggambar Tulisan Kata-Kata Motivasi
-                ctx.fillStyle = "#38bdf8";
-                ctx.font = "bold 22px Arial";
-                ctx.textAlign = "center";
-                
-                let textY = editorCanvas.height / 2 - 30;
-                barisTeks.forEach(line => {
-                    ctx.fillText(line, editorCanvas.width / 2, textY);
-                    ctx.fillStyle = "#ffffff"; // Baris kedua berwarna putih cerah
-                    textY += 40;
-                });
-
-                requestAnimationFrame(renderOtomatis);
-            }
-
-            renderOtomatis();
+        const stream = editorCanvas.captureStream(30);
+        let recorder;
+        try {
+            recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+        } catch(e) {
+            recorder = new MediaRecorder(stream);
+        }
+        
+        const chunks = [];
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.onstop = () => {
+            const blob = new Blob(chunks, { type: 'video/mp4' });
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadLink.download = "reels_otomatis_cuan.mp4";
+            downloadLink.style.display = 'block';
+            statusText.innerText = "🎉 SELESAI! Video baru siap disimpan ke Galeri HP.";
+            generateBtn.disabled = false;
         };
 
-        sourceVideo.onerror = () => {
-            // Mekanisme pertahanan cadangan (Fallback Mode) jika mesin pemutar bawaan HP ngadat
-            ctx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
-            ctx.fillStyle = "#0f172a";
-            ctx.fillRect(0, 0, 480, 854);
+        recorder.start();
+        let frameCount = 0;
+        const totalFrames = 300; // Durasi video 10 Detik (30fps * 10)
+
+        function renderAnimasi() {
+            if (frameCount >= totalFrames) {
+                recorder.stop();
+                return;
+            }
+
+            // 1. Gambar Background Gradasi Gelap
+            let grad = ctx.createLinearGradient(0, 0, 0, editorCanvas.height);
+            grad.addColorStop(0, '#020617');
+            grad.addColorStop(1, '#1e1b4b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, editorCanvas.width, editorCanvas.height);
+
+            // 2. Efek Cermin & Gerakan Partikel Bergerak (Anti-Banned Meta)
+            ctx.save();
+            ctx.translate(editorCanvas.width, 0);
+            ctx.scale(-1, 1);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                p.y += p.speedY;
+                if(p.y > editorCanvas.height) p.y = 0;
+            });
+            ctx.restore();
+
+            // 3. Hamparan Kotak Teks Transparan
             ctx.fillStyle = "rgba(0, 0, 0, 0.8)";
-            ctx.fillRect(0, 854 / 2 - 90, 480, 170);
+            ctx.fillRect(0, editorCanvas.height / 2 - 100, editorCanvas.width, 180);
+
+            // 4. Gambar Teks Motivasi Otomatis
             ctx.fillStyle = "#38bdf8";
             ctx.font = "bold 22px Arial";
             ctx.textAlign = "center";
-            let textY = 854 / 2 - 30;
-            barisTeks.forEach(line => {
-                ctx.fillText(line, 480 / 2, textY);
-                ctx.style = "#ffffff";
-                textY += 40;
-            });
             
-            // Konversi canvas gambar langsung menjadi file video instant
-            const stream = editorCanvas.captureStream(1);
-            const recorderFallback = new MediaRecorder(stream);
-            const chunksFallback = [];
-            recorderFallback.ondataavailable = e => chunksFallback.push(e.data);
-            recorderFallback.onstop = () => {
-                const blob = new Blob(chunksFallback, { type: 'video/mp4' });
-                downloadLink.href = URL.createObjectURL(blob);
-                downloadLink.download = "reels_otomatis_cuan.mp4";
-                downloadLink.style.display = 'block';
-                loader.style.display = 'none';
-                statusText.innerText = "🎉 SELESAI (Engine v2)! Klik tombol di bawah untuk unduh.";
-                generateBtn.disabled = false;
-            };
-            recorderFallback.start();
+            let textY = editorCanvas.height / 2 - 35;
+            barisTeks.forEach((line, index) => {
+                if(index > 0) ctx.fillStyle = "#ffffff";
+                ctx.fillText(line, editorCanvas.width / 2, textY);
+                textY += 45;
+            });
+
+            frameCount++;
+            requestAnimationFrame(renderAnimasi);
+        }
+
+        renderAnimasi();
+    });
+</script>
+</body>
+</html>
