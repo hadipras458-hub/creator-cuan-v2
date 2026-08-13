@@ -3,113 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kreator Cuan v2 - Pro Gaming Engine</title>
+    <title>Kreator Cuan v3 - Brainrot Shorts Engine</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(180deg, #090d16 0%, #111827 100%);
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            background: #000000;
             color: #ffffff;
             margin: 0;
-            padding: 20px;
+            padding: 0;
             text-align: center;
+            overflow-x: hidden;
         }
-        .container { max-width: 400px; margin: 0 auto; }
-        .card { background: rgba(17, 24, 39, 0.8); padding: 20px; border-radius: 16px; border: 1px solid #1f2937; margin-bottom: 25px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        h1 { color: #38bdf8; font-size: 24px; margin-bottom: 5px; text-shadow: 0 0 10px rgba(56,189,248,0.2); }
-        .badge { background: #3e1f59; color: #f472b6; font-size: 11px; padding: 4px 8px; border-radius: 20px; font-weight: bold; display: inline-block; margin-bottom: 15px; }
-        .btn { background: linear-gradient(90deg, #34d399 0%, #059669 100%); color: #0f172a; border: none; padding: 15px 20px; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%; transition: 0.3s; box-shadow: 0 4px 14px rgba(52,211,153,0.3); }
-        #status-box { margin-top: 20px; padding: 12px; border-radius: 8px; background: rgba(31,41,55,0.5); font-size: 14px; color: #94a3b8; }
+        /* Layout Utama Mobile */
+        .app-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            padding: 20px;
+            position: relative;
+        }
+        /* Tombol Generator Atas */
+        .btn-generate {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: white;
+            border: 3px solid white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: 0 10px 20px rgba(225,29,72,0.4);
+            letter-spacing: 1px;
+        }
+        .btn-generate:active { transform: scale(0.95); }
         
-        /* Area Video Player 9:16 Mode HP */
-        #video-studio { display: none; position: relative; width: 100%; max-width: 320px; height: 568px; margin: 20px auto 0; border-radius: 14px; border: 2px solid #312e81; overflow: hidden; background: #000; }
-        video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); /* Efek Mirroring Anti Hak Cipta Meta */ }
+        /* Bingkai Studio Video Shorts 9:16 */
+        #shorts-studio {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: #000;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1); /* Efek Cermin Anti-Banned Meta */
+        }
         
-        /* Lapisan Hamparan Teks di Atas Video */
-        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-        .text-banner { background: rgba(0, 0, 0, 0.75); padding: 20px 15px; width: 85%; border-radius: 12px; border: 2px solid #38bdf8; box-sizing: border-box; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-        .quote-title { color: #38bdf8; font-size: 20px; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-        .quote-body { color: #ffffff; font-size: 15px; font-weight: 600; line-height: 1.5; }
+        /* Lapisan Teks Gaya Shorts / Brainrot Terowongan */
+        .shorts-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .brainrot-text-box {
+            background: rgba(0, 0, 0, 0.85);
+            border: 4px solid #facc15; /* Sempadan kuning khas Roblox meme */
+            padding: 25px 20px;
+            width: 85%;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+        }
+        .text-title {
+            color: #facc15;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-shadow: 3px 3px 0px #000;
+        }
+        .text-body {
+            color: #ffffff;
+            font-size: 18px;
+            line-height: 1.4;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0px #000;
+        }
+        #hint-text {
+            color: #94a3b8;
+            font-family: sans-serif;
+            font-size: 13px;
+            z-index: 99;
+            background: rgba(0,0,0,0.6);
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="card">
-        <h1>⚡ KREATOR CUAN v2 ⚡</h1>
-        <div class="badge">GAMING & CINEMATIC ENGINE (30s+)</div>
-        <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Menghasilkan video berdurasi panjang dengan latar belakang klip berkualitas tinggi, efek mirroring otomatis, dan teks motivasi viral.</p>
-    </div>
-
-    <div class="card">
-        <button id="generateBtn" class="btn" onclick="generateGamingOtomatis()">🤖 GENERATE KONTEN OTOMATIS</button>
-        
-        <div id="status-box">
-            <span id="statusText">Tekan tombol di atas untuk memuat video 30 detik...</span>
-        </div>
-
-        <!-- Studio Output Video -->
-        <div id="video-studio">
-            <video id="playerVideo" loop playsinline></video>
-            <div class="video-overlay">
-                <div class="text-banner">
-                    <div id="ui-title" class="quote-title">Motivasi Hari Ini</div>
-                    <div id="ui-body" class="quote-body">Membuat kalimat...</div>
-                </div>
+<div class="app-container">
+    <div style="height: 10px;"></div>
+    
+    <!-- Tombol Cetak Konten -->
+    <button class="btn-generate" onclick="buatKontenGaming()">🤖 GENERATE KONTEN GAME 30s</button>
+    
+    <!-- Area Video Studio Shorts -->
+    <div id="shorts-studio">
+        <video id="gamingPlayer" loop playsinline></video>
+        <div class="shorts-overlay">
+            <div class="brainrot-text-box">
+                <div id="text-title" class="text-title">FAKTA BRAINROT</div>
+                <div id="text-body" class="text-body">Klik tombol di atas untuk memuat gameplay Roblox...</div>
             </div>
         </div>
-        
-        <div id="download-hint" style="display:none; margin-top:15px; font-size:12px; color:#34d399; font-weight:bold; line-height: 1.4;">
-            💡 CARA SIMPAN: Aktifkan REKAM LAYAR (Screen Record) HP Anda, lalu biarkan video berputar selama 30 detik untuk mendapatkan file kualitas HD jernih di Galeri!
-        </div>
     </div>
+
+    <!-- Petunjuk Rekam -->
+    <div id="hint-text">Aplikasi Siap Digunakan Langsung via Google Chrome HP</div>
 </div>
 
 <script>
-    const statusText = document.getElementById('statusText');
-    const videoStudio = document.getElementById('video-studio');
-    const playerVideo = document.getElementById('playerVideo');
-    const uiTitle = document.getElementById('ui-title');
-    const uiBody = document.getElementById('ui-body');
-    const downloadHint = document.getElementById('download-hint');
+    const gamingPlayer = document.getElementById('gamingPlayer');
+    const shortsStudio = document.getElementById('shorts-studio');
+    const textTitle = document.getElementById('text-title');
+    const textBody = document.getElementById('text-body');
+    const hintText = document.getElementById('hint-text');
 
-    // Link video sampel sinematik stabil berdurasi panjang (>30 detik) yang aman diputar di WebView HP
-    const DATABASE_FOOTAGE = [
-        "https://zencdn.net",
-        "https://vimeo.com"
+    // Link Gameplay HD Panjang (>30 detik) Roblox/Minecraft Parkour yang Menarik Penonton
+    const PLAYLIST_GAMEPLAY = [
+        "https://vimeo.com", // Klip Gameplay Kecepatan Tinggi
+        "https://vimeo.com"  // Klip Lintasan Berwarna Estetik
     ];
 
-    const DATABASE_TEKS = [
-        ["Motivasi Cuan", "Gagal itu urusan nanti. Yang paling penting bagi kita adalah berani mencoba, konsisten berproses, dan melangkah mencari peluang hari ini."],
-        ["Fakta Dunia", "Otak manusia sanggup menghasilkan daya listrik internal yang cukup untuk menyalakan sebuah lampu bohlam kecil jika dikumpulkan secara fokus."],
-        ["Prinsip Sukses", "Keberhasilan besar tidak pernah dibangun dari apa yang kamu lakukan sesekali, melainkan dari apa yang kamu kerjakan dengan tekun setiap hari."],
-        ["Fakta Unik", "Air laut di samudera luas terlihat berwarna biru pekat karena cahaya spektrum merah matahari diserap secara sempurna oleh molekul air."],
-        ["Kunci Finansial", "Jangan pernah menabung dari sisa uang belanjaan Anda, tetapi belanjakanlah sisa uang yang sudah Anda sisihkan secara ketat untuk ditabung."]
+    const BANK_KATA = [
+        ["MOTIVASI SHORTS", "Gagal itu urusan nanti. Yang paling penting bagi kita adalah berani mencoba, konsisten membuat konten, dan melangkah maju mencari cuan setiap hari!"],
+        ["FAKTA DUNIA", "Otak manusia sanggup menghasilkan daya listrik internal yang cukup besar untuk menyalakan sebuah lampu bohlam kecil jika energinya difokuskan."],
+        ["PRINSIP KREATOR", "Keberhasilan akun tidak pernah dibangun dari apa yang kamu upload sesekali, melainkan dari video berdurasi konsisten yang kamu unggah setiap hari."],
+        ["FAKTA UNIK", "Air laut di samudera luas terlihat berwarna biru pekat karena cahaya spektrum merah matahari diserap secara sempurna oleh molekul air bumi."],
+        ["STRATEGI CUAN", "Jangan pernah menabung dari sisa uang hasil bulanan Anda, tetapi belanjakanlah sisa uang yang sudah Anda sisihkan di awal khusus untuk ditabung."]
     ];
 
-    function generateGamingOtomatis() {
-        statusText.innerText = "🎬 Mengambil aset video dari server cloud...";
+    function buatKontenGaming() {
+        hintText.innerText = "⏳ Sedang memuat video gameplay resolusi tinggi...";
         
-        const videoPilihan = DATABASE_FOOTAGE[Math.floor(Math.random() * DATABASE_FOOTAGE.length)];
-        const dataTeks = DATABASE_TEKS[Math.floor(Math.random() * DATABASE_TEKS.length)];
+        const videoAcak = PLAYLIST_GAMEPLAY[Math.floor(Math.random() * PLAYLIST_GAMEPLAY.length)];
+        const kataAcak = BANK_KATA[Math.floor(Math.random() * BANK_KATA.length)];
 
-        playerVideo.src = videoPilihan;
-        playerVideo.load();
+        gamingPlayer.src = videoAcak;
+        gamingPlayer.load();
 
-        playerVideo.onloadeddata = () => {
-            statusText.innerText = "🎉 SUKSES! Video berdurasi panjang siap direkam.";
+        gamingPlayer.onloadeddata = () => {
+            hintText.innerHTML = "💡 <b>CARA SIMPAN:</b> Aktifkan <b>Perekam Layar (Screen Record) HP</b>, rekam video ini berjalan selama 30 detik untuk menyimpannya ke Galeri!";
             
-            // Masukkan data teks ke elemen UI
-            uiTitle.innerText = dataTeks[0];
-            uiBody.innerText = dataTeks[1];
+            // Masukkan Teks Kebijaksanaan/Fakta ke Kotak Teks
+            textTitle.innerText = kataAcak[0];
+            textBody.innerText = kataAcak[1];
 
-            // Tampilkan player dan putar
-            videoStudio.style.display = 'block';
-            downloadHint.style.display = 'block';
-            playerVideo.play();
+            // Aktifkan Tampilan Layar Penuh
+            shortsStudio.style.display = 'block';
+            gamingPlayer.play();
         };
 
-        playerVideo.onerror = () => {
-            statusText.innerText = "❌ Koneksi cloud terputus. Pastikan internet HP aktif dan klik tombol lagi.";
+        gamingPlayer.onerror = () => {
+            hintText.innerText = "❌ Koneksi server sibuk. Pastikan kuota/internet HP Anda stabil lalu tekan tombol kembali.";
         };
     }
 </script>
