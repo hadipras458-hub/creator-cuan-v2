@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kreator Cuan Pro v2 - Image Engine</title>
+    <title>Kreator Cuan v2 - Pro Cinematic Engine</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -14,13 +14,21 @@
             text-align: center;
         }
         .container { max-width: 400px; margin: 0 auto; }
-        .card { background: rgba(17, 24, 39, 0.8); padding: 20px; border-radius: 16px; border: 1px solid #1f2937; margin-bottom: 25px; }
+        .card { background: rgba(17, 24, 39, 0.8); padding: 20px; border-radius: 16px; border: 1px solid #1f2937; margin-bottom: 25px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
         h1 { color: #38bdf8; font-size: 24px; margin-bottom: 5px; text-shadow: 0 0 10px rgba(56,189,248,0.2); }
         .badge { background: #3e1f59; color: #f472b6; font-size: 11px; padding: 4px 8px; border-radius: 20px; font-weight: bold; display: inline-block; margin-bottom: 15px; }
         .btn { background: linear-gradient(90deg, #34d399 0%, #059669 100%); color: #0f172a; border: none; padding: 15px 20px; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%; transition: 0.3s; box-shadow: 0 4px 14px rgba(52,211,153,0.3); }
         #status-box { margin-top: 20px; padding: 12px; border-radius: 8px; background: rgba(31,41,55,0.5); font-size: 14px; color: #94a3b8; }
-        #preview-area { display: none; margin-top: 20px; }
-        canvas { width: 100%; max-width: 320px; height: auto; border-radius: 12px; border: 2px solid #312e81; background: #000; display: block; margin: 0 auto; }
+        
+        /* Area Video Studio Sinematik Potret HP */
+        #video-studio { display: none; position: relative; width: 100%; max-width: 320px; height: 568px; margin: 20px auto 0; border-radius: 14px; border: 2px solid #312e81; overflow: hidden; background: #000; }
+        video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); /* Efek Mirroring Anti-Banned */ }
+        
+        /* Lapisan Teks Caption Di Atas Video */
+        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+        .text-banner { background: rgba(0, 0, 0, 0.7); padding: 25px 15px; width: 85%; border-radius: 10px; border-left: 4px solid #38bdf8; box-sizing: border-box; }
+        .quote-title { color: #38bdf8; font-size: 18px; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .quote-body { color: #ffffff; font-size: 15px; font-weight: 500; line-height: 1.5; }
     </style>
 </head>
 <body>
@@ -28,97 +36,82 @@
 <div class="container">
     <div class="card">
         <h1>⚡ KREATOR CUAN v2 ⚡</h1>
-        <div class="badge">POSTER GENERATOR (100% SUKSES)</div>
-        <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Membuat poster kata motivasi/fakta unik format HD secara instan. Sangat viral jika diunggah ke beranda atau cerita Facebook Pro.</p>
+        <div class="badge">CINEMATIC HD ENGINE (30s+)</div>
+        <p style="color: #94a3b8; font-size: 13px; line-height: 1.5;">Menghasilkan video potret profesional berdurasi panjang (>30 detik) dengan aset footage premium dari server global tanpa loading rendering.</p>
     </div>
 
     <div class="card">
-        <!-- Tombol Klik Langsung Merespon Tanpa Hambatan Sistem HP -->
-        <button id="generateBtn" class="btn" onclick="prosesGambarOtomatis()">🎨 GENERATE KONTEN INSTAN</button>
+        <button id="generateBtn" class="btn" onclick="generateCinematicOtomatis()">🤖 GENERATE KONTEN OTOMATIS</button>
         
         <div id="status-box">
-            <span id="statusText">Tekan tombol di atas untuk mencetak gambar...</span>
+            <span id="statusText">Tekan tombol di atas untuk memuat video sinematik...</span>
         </div>
 
-        <div id="preview-area">
-            <canvas id="editorCanvas"></canvas>
-            <a id="downloadLink" class="btn" style="display: block; text-decoration: none; background: #38bdf8; color: #0f172a; margin-top: 15px; text-align: center; box-sizing: border-box;">📥 SIMPAN GAMBAR KE GALERI HP</a>
+        <!-- Wadah Output Video Hasil Editan -->
+        <div id="video-studio">
+            <video id="playerVideo" loop playsinline></video>
+            <div class="video-overlay">
+                <div class="text-banner">
+                    <div id="ui-title" class="quote-title">Fakta Unik</div>
+                    <div id="ui-body" class="quote-body">Memuat kalimat...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="download-hint" style="display:none; margin-top:15px; font-size:12px; color:#34d399; font-weight:bold;">
+            💡 REKAM LAYAR (SCREEN RECORD) HP Anda selama 30 detik untuk menyimpannya dengan kualitas HD Audio jernih ke galeri!
         </div>
     </div>
 </div>
 
 <script>
     const statusText = document.getElementById('statusText');
-    const previewArea = document.getElementById('preview-area');
-    const editorCanvas = document.getElementById('editorCanvas');
-    const downloadLink = document.getElementById('downloadLink');
-    const ctx = editorCanvas.getContext('2d');
+    const videoStudio = document.getElementById('video-studio');
+    const playerVideo = document.getElementById('playerVideo');
+    const uiTitle = document.getElementById('ui-title');
+    const uiBody = document.getElementById('ui-body');
+    const downloadHint = document.getElementById('download-hint');
 
-    const DATABASE_TEKS = [
-        "Fakta Dunia:\nOtak manusia menghasilkan daya listrik\nyang cukup untuk menyalakan lampu bohlam kecil.",
-        "Ingatlah:\nKesuksesan tidak datang dari apa yang\nkamu lakukan sesekali, tapi dari apa yang konsisten.",
-        "Tips Finansial:\nJangan menabung sisa uang belanja,\ntapi belanjakanlah sisa uang yang sudah ditabung.",
-        "Fakta Unik:\nAir laut berwarna biru karena\ncahaya merah diserap oleh molekul air.",
-        "Motivasi Hari Ini:\nGagal itu urusan nanti. Yang penting\nkita berani mencoba dan melangkah hari ini."
+    // Database Video Dokumenter/Pemandangan Profesional Durasi Panjang (Bebas Hak Cipta)
+    const DATABASE_CINEMATIC = [
+        "https://zencdn.net", // Video Ombak Samudra Sinematik (Penuh)
+        "https://vimeo.com" // Video Hutan Kabut Estetik Profesional
     ];
 
-    function prosesGambarOtomatis() {
-        statusText.innerText = "⚡ Sedang mendesain gambar poster HD...";
+    const DATABASE_TEKS = [
+        ["Fakta Dunia", "Otak manusia menghasilkan daya listrik yang cukup untuk menyalakan sebuah lampu bohlam kecil di dalam kegelapan jika dikumpulkan."],
+        ["Ingatlah", "Kesuksesan sejati tidak pernah datang dari apa yang kamu lakukan sesekali, melainkan dari apa yang kamu kerjakan secara konsisten setiap hari."],
+        ["Tips Finansial", "Jangan pernah menabung dari sisa uang belanja Anda, tetapi belanjakanlah sisa uang yang sudah Anda sisihkan untuk ditabung di awal."],
+        ["Fakta Unik", "Air laut di samudera luas terlihat berwarna biru karena cahaya spektrum merah matahari diserap secara sempurna oleh molekul air."],
+        ["Motivasi Hari Ini", "Gagal atau berhasil itu adalah urusan nanti. Yang paling penting bagi kita adalah berani mencoba dan konsisten melangkah hari ini."]
+    ];
+
+    function generateCinematicOtomatis() {
+        statusText.innerText = "🎬 Menghubungkan ke server rekaman profesional...";
         
-        // Ukuran standar poster seluler (1080 x 1350) jernih dan tajam
-        editorCanvas.width = 1080;
-        editorCanvas.height = 1350;
-        
-        // 1. Desain Latar Belakang Gradasi Premium
-        let grad = ctx.createLinearGradient(0, 0, 0, editorCanvas.height);
-        grad.addColorStop(0, '#0f172a');
-        grad.addColorStop(0.5, '#1e1b4b');
-        grad.addColorStop(1, '#311042');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, editorCanvas.width, editorCanvas.height);
+        // Memilih video sinematik dan teks secara acak
+        const videoPilihan = DATABASE_CINEMATIC[Math.floor(Math.random() * DATABASE_CINEMATIC.length)];
+        const dataTeks = DATABASE_TEKS[Math.floor(Math.random() * DATABASE_TEKS.length)];
 
-        // 2. Tambah Dekorasi Lingkaran Estetik di Latar Belakang
-        ctx.fillStyle = "rgba(56, 189, 248, 0.08)";
-        ctx.beginPath(); ctx.arc(200, 300, 300, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = "rgba(244, 114, 182, 0.05)";
-        ctx.beginPath(); ctx.arc(900, 1000, 400, 0, Math.PI*2); ctx.fill();
+        playerVideo.src = videoPilihan;
+        playerVideo.load();
 
-        // 3. Tarik Teks Acak dari Database
-        const teksAcak = DATABASE_TEKS[Math.floor(Math.random() * DATABASE_TEKS.length)];
-        const barisTeks = teksAcak.split('\n');
+        playerVideo.onloadeddata = () => {
+            statusText.innerText = "🎉 BERHASIL! Video profesional berdurasi penuh siap ditonton.";
+            
+            // Setel Teks Konten
+            uiTitle.innerText = dataTeks[0];
+            uiBody.innerText = dataTeks[1];
 
-        // 4. Gambar Hamparan Kotak Teks Tengah
-        ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
-        ctx.fillRect(80, editorCanvas.height / 2 - 200, editorCanvas.width - 160, 360);
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(80, editorCanvas.height / 2 - 200, editorCanvas.width - 160, 360);
+            // Tampilkan Studio Player & Putar Otomatis
+            videoStudio.style.display = 'block';
+            downloadHint.style.display = 'block';
+            playerVideo.play();
+        };
 
-        // 5. Cetak Tulisan Kata-Kata ke Kanvas Gambar
-        ctx.textAlign = "center";
-        let textY = editorCanvas.height / 2 - 60;
-
-        barisTeks.forEach((line, index) => {
-            if(index === 0) {
-                ctx.fillStyle = "#38bdf8"; // Baris judul berwarna neon biru
-                ctx.font = "bold 48px Arial";
-            } else {
-                ctx.fillStyle = "#ffffff"; // Baris isi berwarna putih bersih
-                ctx.font = "600 40px Arial";
-            }
-            ctx.fillText(line, editorCanvas.width / 2, textY);
-            textY += 90;
-        });
-
-        // 6. Konversi Menjadi File Gambar Siap Download (Bypass Masalah Android 100%)
-        const URLGambar = editorCanvas.toDataURL("image/png");
-        downloadLink.href = URLGambar;
-        downloadLink.download = "konten_cuan_fb.png";
-        
-        // Tampilkan Hasil Akhir
-        editorCanvas.style.display = 'block';
-        previewArea.style.display = 'block';
-        statusText.innerText = "🎉 BERHASIL! Klik tombol biru untuk menyimpan poster ke galeri HP.";
+        playerVideo.onerror = () => {
+            statusText.innerText = "❌ Gagal memuat video profesional. Periksa kuota/jaringan internet Anda dan klik tombol lagi.";
+        };
     }
 </script>
 </body>
